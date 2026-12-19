@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RaceGOW stats</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 15V7a6 6 0 0 1 12 0v8' fill='none' stroke='%23f47230' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>RaceGOW</h1>
+  <p id="status" role="status">Loading the standings…</p>
+  <button id="refresh" type="button">Check for updates</button>
+</header>
+<main>
+  <section class="controls" aria-label="Who and where">
+    <div class="field"><label for="me">Your alias</label><div class="combo" id="me-combo"></div></div>
+    <div class="field"><label for="friend">Friends to compare</label><div class="combo" id="friend-combo"></div></div>
+    <div class="field"><label for="group">Compare with</label><select id="group"></select>
+      <label class="check"><input id="rookies" type="checkbox"> <span>First-time pilots only (<span id="rookies-count">0</span>)</span></label></div>
+    <div class="field"><label for="place">Country</label><select id="place"></select></div>
+    <div id="chips" class="chips"></div>
+  </section>
+  <div id="view"></div>
+  <section id="board" hidden>
+    <div class="head"><h2>Standings</h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Find a pilot" aria-label="Find a pilot in the standings">
+        <div class="seg" id="cells" role="group" aria-label="Track columns show"></div>
+        <button id="jump" type="button">Jump to me</button>
+      </div></div>
+    <div class="scroll"><table id="table"></table></div>
+    <button id="more" type="button" hidden></button>
+  </section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+if (location.protocol === 'file:') document.getElementById('status').textContent =
+  'Browsers block this page when it is opened as a file. Open it from a web address instead (see README.md).';
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
